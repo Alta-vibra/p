@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alta Vibra | Catálogo Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --bg-card: #181818;
+      --polaroid: #f6f3ee;
+      --ink: #111111;
+      --text: #f5f5f5;
+      --muted: #b3b3b3;
+      --yellow: #f6df63;
+      --red: #e62626;
+      --green: #009c72;
+      --tape: #d8c7a3cc;
+      --whatsapp: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      padding-bottom: 100px;
+    }
+
+    /* HEADER / PORTADA */
+    header {
+      text-align: center;
+      padding: 40px 20px 28px;
+      border-bottom: 1px solid #262626;
+      background: linear-gradient(180deg, #171717 0%, #0f0f0f 100%);
+    }
+
+    .brand-tag {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: 'Anton', sans-serif;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      padding: 4px 14px;
+      transform: rotate(-2deg);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      letter-spacing: 2px;
+      line-height: 1;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 3px 3px 0 var(--red);
+    }
+
+    .socials {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .socials a {
+      text-decoration: none;
+      color: #fff;
+      background: #222;
+      border: 1px solid #383838;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .socials a:hover {
+      background: var(--yellow);
+      color: var(--ink);
+      border-color: var(--yellow);
+    }
+
+    /* FILTROS */
+    .filters {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 15, 15, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      border-bottom: 1px solid #262626;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      border: 1px solid #333;
+      background: #1b1b1b;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--yellow);
+      color: var(--ink);
+      border-color: var(--yellow);
+    }
+
+    /* CONTENEDOR */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    /* BANNERS DE SECCIÓN (Pinceladas del PDF) */
+    .section-banner {
+      margin: 28px 0 22px;
+      display: inline-block;
+      padding: 6px 24px;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transform: rotate(-1.2deg);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    }
+
+    .banner-yellow { background: var(--yellow); color: var(--ink); }
+    .banner-red { background: var(--red); color: #fff; }
+    .banner-green { background: var(--green); color: #fff; }
+
+    /* GRID DE PRODUCTOS */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* TARJETA ESTILO POLAROID CON CINTA */
+    .card {
+      position: relative;
+      background: var(--polaroid);
+      color: var(--ink);
+      padding: 12px 12px 16px;
+      border-radius: 3px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 72px;
+      height: 20px;
+      background: var(--tape);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+
+    .img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #e5e1d8;
+      overflow: hidden;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Placeholder si aún no se pega la URL de la foto */
+    .img-placeholder {
+      padding: 12px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #555;
+      font-weight: 700;
+    }
+
+    /* SELLO SOLD OUT */
+    .sold-out-stamp {
+      position: absolute;
+      bottom: 10px;
+      right: 6px;
+      border: 3px solid var(--red);
+      color: var(--red);
+      font-family: 'Anton', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      padding: 2px 8px;
+      transform: rotate(-12deg);
+      background: rgba(255,255,255,0.88);
+      text-transform: uppercase;
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      background: var(--ink);
+      color: var(--yellow);
+      margin-bottom: 5px;
+      width: fit-content;
+    }
+
+    .card-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.15;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 0.75rem;
+      color: #444;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .card-price {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .btn-add {
+      width: 100%;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      padding: 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-add:hover:not(:disabled) {
+      background: var(--green);
+    }
+
+    .btn-add:disabled {
+      background: #999;
+      cursor: not-allowed;
+    }
+
+    /* TÉRMINOS Y CONDICIONES */
+    .terms-box {
+      margin-top: 48px;
+      background: #171717;
+      border: 1px solid #2d2d2d;
+      border-left: 5px solid var(--yellow);
+      padding: 22px;
+      border-radius: 4px;
+    }
+
+    .terms-box h2 {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 1px;
+      font-size: 1.5rem;
+      color: var(--yellow);
+      margin-bottom: 12px;
+    }
+
+    .terms-box ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+
+    /* BOTÓN FLOTANTE CARRITO */
+    .cart-fab {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 90;
+      background: var(--whatsapp);
+      color: #0b2e16;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-count {
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* MODAL CARRITO */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #181818;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 14px 14px 0 0;
+      padding: 20px;
+      border-top: 4px solid var(--yellow);
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; }
+      .modal { border-radius: 12px; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.8px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #2b2b2b;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-controls button {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 4px;
+      background: #333;
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.35rem;
+      color: var(--yellow);
+      margin: 16px 0;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #3a3a3a;
+      background: #101010;
+      color: #fff;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+      display: none;
+      font-weight: 600;
+    }
+
+    .btn-ws {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #0b2e16;
+      border: none;
+      padding: 13px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: var(--yellow);
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 1px;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-tag">CATÁLOGO OFICIAL</div>
+    <h1>ALTA VIBRA</h1>
+    <div class="socials">
+      <a href="https://instagram.com/altavibraa_" target="_blank">Instagram: @altavibraa_</a>
+      <a href="https://tiktok.com/@altavibraa_" target="_blank">TikTok: @altavibraa_</a>
+      <a href="https://wa.me/573142415593" target="_blank">WhatsApp: 314 241 5593</a>
+    </div>
+  </header>
+
+  <nav class="filters" id="filters"></nav>
+
+  <main>
+    <div id="catalog-container"></div>
+
+    <section class="terms-box">
+      <h2>TERMS &amp; CONDITIONS</h2>
+      <ul>
+        <li>El plazo máximo para solicitar un cambio es de <strong>5 días calendario</strong> contados a partir de la fecha de entrega. Pasados los 5 días, no se aceptarán cambios bajo ninguna circunstancia.</li>
+        <li><strong>No se realizan devoluciones de dinero</strong> bajo ninguna modalidad.</li>
+        <li>En caso de defecto de fábrica (5 días), se procederá con un cambio por el mismo producto o por otro del mismo valor, sujeto a disponibilidad.</li>
+        <li>Algunos productos son ediciones sorpresa (<strong>Blind Boxes</strong>); el cliente entiende y acepta que no puede elegir el diseño específico al comprar.</li>
+        <li>Los envíos se realizan por empresas transportadoras externas. No nos hacemos responsables por retrasos ocasionados por la empresa de transporte.</li>
+        <li>Al realizar la compra, el cliente declara haber leído y aceptado estos términos y condiciones.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>¡GRACIAS POR TU APOYO! Cualquier duda o inconveniente puedes comunicarte con nosotros.</p>
+      <p style="margin-top:8px;"><strong>@ALTAVIBRAA_</strong></p>
+    </footer>
+  </main>
+
+  <button class="cart-fab" id="open-cart">
+    🛒 Ver Pedido <span class="cart-count" id="cart-count">0</span>
+  </button>
+
+  <!-- MODAL DEL CARRITO CON VALIDACIÓN OBLIGATORIA -->
+  <div class="modal-backdrop" id="cart-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>TU PEDIDO - ALTA VIBRA</h3>
+        <button class="close-btn" id="close-cart">&times;</button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="cart-total">
+        <span>TOTAL:</span>
+        <span id="cart-total">$0</span>
+      </div>
+
+      <form id="checkout-form" novalidate>
+        <div class="form-group">
+          <label for="cust-name">Nombre completo *</label>
+          <input type="text" id="cust-name" placeholder="Ej: Laura Gómez" required />
+        </div>
+        <div class="form-group">
+          <label for="cust-phone">Teléfono / WhatsApp *</label>
+          <input type="tel" id="cust-phone" placeholder="Ej: 3001234567" required />
+        </div>
+        <div class="form-group">
+          <label for="cust-address">Ciudad y Dirección de entrega *</label>
+          <input type="text" id="cust-address" placeholder="Ej: Medellín, Cra 43A #..." required />
+        </div>
+        <div class="form-group">
+          <label for="cust-note">Nota o dedicatoria (opcional)</label>
+          <textarea id="cust-note" rows="2" placeholder="¿Es para regalo? Escribe tu nota aquí..."></textarea>
+        </div>
+        <div class="error-msg" id="error-msg">Por favor completa tu nombre, teléfono y dirección antes de enviar el pedido.</div>
+        <button type="submit" class="btn-ws">Enviar Pedido por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "573142415593";
+
+    // Pega tus links directos de ImgBB en el campo "img" de cada producto
+    const SECTIONS = [
+      { id: "labubu", title: "CAJAS LABUBU 1.1", bannerClass: "banner-yellow" },
+      { id: "especiales", title: "CAJAS ESPECIALES", bannerClass: "banner-yellow" },
+      { id: "blindbox", title: "BLIND BOX & POP MART", bannerClass: "banner-red" },
+      { id: "peluches", title: "NUEVAS LLEGADAS & GET HUG", bannerClass: "banner-yellow" },
+      { id: "jellycat", title: "COLECCIÓN JELLYCAT", bannerClass: "banner-green" },
+      { id: "ofertas", title: "SÚPER OFERTAS", bannerClass: "banner-red" }
+    ];
+
+    const PRODUCTS = [
+      // LABUBU 1.1
+      { id: "lb1", section: "labubu", name: "Labubu Exciting Macaron (Unidad)", desc: "Caja sorpresa calidad 1.1 genérico, 100% recomendado.", price: 100000, badge: "1.1 FULL CALIDAD", img: "", soldOut: false },
+      { id: "lb2", section: "labubu", name: "Labubu Have A Seat Baby (Unidad)", desc: "Caja sorpresa calidad 1.1 genérico.", price: 100000, badge: "1.1 FULL CALIDAD", img: "", soldOut: false },
+      { id: "lb3", section: "labubu", name: "Labubu Big Into Energy Arcoíris", desc: "Caja sorpresa unidad última generación.", price: 120000, badge: "NUEVO", img: "", soldOut: false },
+
+      // CAJAS ESPECIALES
+      { id: "es1", section: "especiales", name: "Labubu Big Into Energy Original", desc: "Calidad original 100% asegurada Pop Mart.", price: 190000, badge: "ORIGINAL", img: "", soldOut: true },
+      { id: "es2", section: "especiales", name: "Labubu 3 Generaciones (Chafufus)", desc: "Caja sorpresa unidad calidad baja.", price: 35000, badge: "SORPRESA", img: "", soldOut: false },
+      { id: "es3", section: "especiales", name: "Labubus Especiales (Fall In Wild / Coca-Cola)", desc: "Ediciones especiales Blind Box.", price: 150000, badge: "ESPECIAL", img: "", soldOut: false },
+
+      // BLIND BOX & POP MART
+      { id: "bb1", section: "blindbox", name: "Caja Pop Mart Blind Box Original", desc: "100% originales, estilos y referencias limitadas (ej. Hirono Shelter).", price: 140000, badge: "POP MART", img: "", soldOut: false },
+      { id: "bb2", section: "blindbox", name: "Cry Baby (Calidad Alta)", desc: "Felpa premium + vinilo resistente, costuras finas.", price: 80000, badge: "CALIDAD ALTA", img: "", soldOut: false },
+      { id: "bb3", section: "blindbox", name: "Cry Baby (Calidad Estándar)", desc: "Versión estándar Blind Box.", price: 40000, badge: "BLIND BOX", img: "", soldOut: false },
+      { id: "bb4", section: "blindbox", name: "Sunny Angels", desc: "Figura sorpresa coleccionable.", price: 15000, badge: "MINI", img: "", soldOut: false },
+
+      // PELUCHES & GET HUG
+      { id: "pl1", section: "peluches", name: "Get Hug - Kaws Calidad Alta", desc: "Peluche colección Get Hug.", price: 250000, badge: "GET HUG", img: "", soldOut: false },
+      { id: "pl2", section: "peluches", name: "Get Hug - Teddy (3 Outfits)", desc: "Incluye 3 outfits, precio por unidad.", price: 180000, badge: "3 OUTFITS", img: "", soldOut: false },
+      { id: "pl3", section: "peluches", name: "Monito Viral de TikTok", desc: "Tiene velcro en todas sus patitas.", price: 80000, badge: "VIRAL", img: "", soldOut: false },
+      { id: "pl4", section: "peluches", name: "Tiro al Blanco (35 cm)", desc: "Peluche clásico tamaño mediano.", price: 80000, badge: "35 CM", img: "", soldOut: false },
+      { id: "pl5", section: "peluches", name: "Tiro al Blanco (75 cm)", desc: "Peluche clásico tamaño grande.", price: 120000, badge: "75 CM", img: "", soldOut: false },
+
+      // JELLYCAT
+      { id: "jc1", section: "jellycat", name: "Dragón Jellycat (75 cm)", desc: "Nueva colección (verde/rosa agotado).", price: 160000, badge: "75 CM", img: "", soldOut: false },
+      { id: "jc2", section: "jellycat", name: "Dragón Jellycat (Mediano)", desc: "Nueva colección colores pastel.", price: 150000, badge: "NEW", img: "", soldOut: false },
+      { id: "jc3", section: "jellycat", name: "Cartucheras Cute (Sol / Oso / Pingüino)", desc: "Cartuchera afelpada.", price: 60000, badge: "CUTE", img: "", soldOut: false },
+      { id: "jc4", section: "jellycat", name: "Conejo Jellycat Large Lash Bunny (35 cm)", desc: "Disponible en crema, gris, azul, lila, rosa.", price: 120000, badge: "35 CM", img: "", soldOut: false },
+      { id: "jc5", section: "jellycat", name: "Conejo Jellycat (25 cm)", desc: "Tamaño compacto.", price: 80000, badge: "25 CM", img: "", soldOut: false },
+      { id: "jc6", section: "jellycat", name: "Osito en Bata Conejo", desc: "1 o 2 unidades disponibles.", price: 130000, badge: "POCAS UND", img: "", soldOut: false },
+      { id: "jc7", section: "jellycat", name: "Bartholomew Bear 'Sun'", desc: "Osito disfrazado de sol.", price: 140000, badge: "FAVORITO", img: "", soldOut: false },
+      { id: "jc8", section: "jellycat", name: "Osito Fresa / Osito Abeja", desc: "1 o 2 unidades disponibles.", price: 120000, badge: "POCAS UND", img: "", soldOut: false },
+      { id: "jc9", section: "jellycat", name: "Osito Berenjena", desc: "Agotado temporalmente.", price: 100000, badge: "OSITO", img: "", soldOut: true },
+      { id: "jc10", section: "jellycat", name: "Bolso Vaso Café", desc: "Bolso felpudo estilo vaso.", price: 100000, badge: "BOLSO", img: "", soldOut: false },
+      { id: "jc11", section: "jellycat", name: "Pastel de Cumpleaños (Favorito)", desc: "Últimas unidades.", price: 120000, badge: "FAVORITO!", img: "", soldOut: false },
+      { id: "jc12", section: "jellycat", name: "Llaveros Jellycat (Conejo / Tortuga / Pulpo / Maní)", desc: "Modelos surtidos desde $45.000.", price: 75000, badge: "LLAVERO", img: "", soldOut: false },
+      { id: "jc13", section: "jellycat", name: "Llavero Conejo (Clásico)", desc: "Varios tonos.", price: 45000, badge: "LLAVERO", img: "", soldOut: false },
+      { id: "jc14", section: "jellycat", name: "Llavero Masmalo (No aplica promo)", desc: "Dúo de masmalos.", price: 85000, badge: "LLAVERO", img: "", soldOut: false },
+      { id: "jc15", section: "jellycat", name: "Ramo de Rosas", desc: "Ramo de peluche.", price: 95000, badge: "REGALO", img: "", soldOut: true },
+      { id: "jc16", section: "jellycat", name: "Balón de Fútbol", desc: "Peluche balón con carita.", price: 120000, badge: "DEPORTE", img: "", soldOut: false },
+
+      // SÚPER OFERTAS
+      { id: "of1", section: "ofertas", name: "Mini Cute's (Unidad)", desc: "Llevando 3 o más te salen a $25.000 c/u.", price: 35000, badge: "OFERTA", img: "", soldOut: false },
+      { id: "of2", section: "ofertas", name: "Mini Cute's (Pack x3+)", desc: "Precio especial por unidad desde 3 piezas.", price: 25000, badge: "MAYOREO", img: "", soldOut: false },
+      { id: "of3", section: "ofertas", name: "Noomi (Unidad)", desc: "Promoción disponible 2x1.", price: 25000, badge: "2x1", img: "", soldOut: false },
+      { id: "of4", section: "ofertas", name: "Noomi (Promo 2x1)", desc: "Lleva 2 por $40.000.", price: 40000, badge: "SÚPER OFERTA", img: "", soldOut: false }
+    ];
+
+    let activeCategory = "all";
+    let cart = [];
+
+    const formatCOP = (num) => "$" + num.toLocaleString("es-CO");
+
+    function renderFilters() {
+      const nav = document.getElementById("filters");
+      let html = `<button class="filter-btn ${activeCategory === 'all' ? 'active' : ''}" onclick="setCategory('all')">Todos</button>`;
+      SECTIONS.forEach(sec => {
+        html += `<button class="filter-btn ${activeCategory === sec.id ? 'active' : ''}" onclick="setCategory('${sec.id}')">${sec.title}</button>`;
+      });
+      nav.innerHTML = html;
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById("catalog-container");
+      let html = "";
+
+      SECTIONS.forEach(sec => {
+        if (activeCategory !== "all" && activeCategory !== sec.id) return;
+        const items = PRODUCTS.filter(p => p.section === sec.id);
+        if (!items.length) return;
+
+        html += `
+          <section>
+            <div class="section-banner ${sec.bannerClass}">${sec.title}</div>
+            <div class="grid">
+              ${items.map(p => `
+                <article class="card">
+                  <div>
+                    <div class="img-wrap">
+                      ${p.img
+                        ? `<img src="${p.img}" alt="${p.name}" loading="lazy">`
+                        : `<div class="img-placeholder">📸<br>Pega aquí la foto de<br>${p.name}</div>`
+                      }
+                      ${p.soldOut ? `<div class="sold-out-stamp">SOLD OUT</div>` : ""}
+                    </div>
+                    <span class="card-badge">${p.badge}</span>
+                    <h3 class="card-title">${p.name}</h3>
+                    <p class="card-desc">${p.desc}</p>
+                  </div>
+                  <div>
+                    <div class="card-price">${formatCOP(p.price)}</div>
+                    <button class="btn-add" ${p.soldOut ? "disabled" : ""} onclick="addToCart('${p.id}')">
+                      ${p.soldOut ? "Agotado" : "Agregar al pedido"}
+                    </button>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function addToCart(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      document.getElementById("cart-count").textContent = totalQty;
+      document.getElementById("cart-total").textContent = formatCOP(totalPrice);
+
+      const itemsDiv = document.getElementById("cart-items");
+      if (!cart.length) {
+        itemsDiv.innerHTML = `<p style="color:#999;font-size:0.88rem;padding:12px 0;">Tu carrito está vacío. Agrega tus productos favoritos.</p>`;
+        return;
+      }
+
+      itemsDiv.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong><br>
+            <span style="color:#aaa;">${formatCOP(item.price)} c/u</span>
+          </div>
+          <div class="qty-controls">
+            <button type="button" onclick="changeQty('${item.id}', -1)">-</button>
+            <span>${item.qty}</span>
+            <button type="button" onclick="changeQty('${item.id}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Modal abrir/cerrar
+    const modal = document.getElementById("cart-modal");
+    document.getElementById("open-cart").onclick = () => modal.classList.add("open");
+    document.getElementById("close-cart").onclick = () => modal.classList.remove("open");
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+
+    // Validación obligatoria y envío a WhatsApp
+    document.getElementById("checkout-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const errorMsg = document.getElementById("error-msg");
+
+      if (!cart.length) {
+        errorMsg.textContent = "Agrega al menos un producto antes de enviar el pedido.";
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const address = document.getElementById("cust-address").value.trim();
+      const note = document.getElementById("cust-note").value.trim();
+
+      if (!name || !phone || !address) {
+        errorMsg.textContent = "Por favor completa tu nombre, teléfono y dirección antes de enviar el pedido.";
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      errorMsg.style.display = "none";
+
+      let message = `¡Hola *Alta Vibra*! ✨ Quiero hacer el siguiente pedido:\n\n`;
+      cart.forEach(item => {
+        message += `• ${item.qty}x ${item.name} (${formatCOP(item.price * item.qty)})\n`;
+      });
+
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      message += `\n*TOTAL:* ${formatCOP(total)}\n\n`;
+      message += `*Datos de entrega:*\n`;
+      message += `Nombre: ${name}\n`;
+      message += `Teléfono: ${phone}\n`;
+      message += `Dirección: ${address}\n`;
+      if (note) message += `Nota: ${note}\n`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    });
+
+    renderFilters();
+    renderCatalog();
+    updateCartUI();
+  </script>
+</body>
+</html>
